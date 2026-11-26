@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e40">
+  <meta name="description" content="NestEgg — a little clarity for your household finances. A private, offline budget planner.">
+  <title>NestEgg · Your money, at home</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#dashboard" aria-label="NestEgg dashboard"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 23c0 9 24 9 24 0M5 18c0 17 30 17 30 0M12 16c0-8 5-12 8-12s8 4 8 12c0 11-16 11-16 0Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>NestEgg<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#transactions" data-route="transactions">Transactions</a>
+      <a href="#budgets" data-route="budgets">Budgets</a>
+      <a href="#reports" data-route="reports">Reports</a>
+    </nav>
+    <div class="household"><span class="avatar">JR</span><span>The Riveras<small>A little better, together</small></span></div>
+  </header>
+  <main id="content" tabindex="-1">
+    <section class="page-heading">
+      <div><p class="eyebrow" id="page-eyebrow">YOUR HOUSEHOLD, AT A GLANCE</p><h1 id="page-title">Your money, at home.</h1><p class="subtitle" id="page-subtitle">Make room for the things that matter.</p></div>
+      <div class="heading-actions"><div class="month-control"><button id="prev-month" class="icon-button" aria-label="Previous month">‹</button><label class="month-label"><span id="month-label">November 2026</span><input type="month" id="month-picker" value="2026-11" min="2000-01" max="2099-12" aria-label="Select month"></label><button id="next-month" class="icon-button" aria-label="Next month">›</button></div><button class="button primary" id="add-transaction"><span aria-hidden="true">＋</span> Add transaction</button></div>
+    </section>
+    <div id="view"></div>
+    <footer><span class="footer-brand">A little clarity. A lot of possibility.</span><span class="privacy-dot">Saved on this device · Works offline</span><button id="reset-demo" class="text-button">Reset demo data</button></footer>
+  </main>
+  <dialog id="transaction-dialog" aria-labelledby="transaction-title">
+    <form id="transaction-form"><div class="dialog-top"><div><p class="eyebrow">KEEP YOUR PICTURE UP TO DATE</p><h2 id="transaction-title">Add a transaction</h2></div><button type="button" class="icon-button" data-close="transaction-dialog" aria-label="Close transaction form">×</button></div>
+      <input type="hidden" name="id">
+      <fieldset class="type-toggle"><legend class="sr-only">Transaction type</legend><label><input type="radio" name="type" value="expense" checked> Expense</label><label><input type="radio" name="type" value="income"> Income</label></fieldset>
+      <label>Description<input name="description" placeholder="e.g. Weekly grocery shop" maxlength="100" required></label>
+      <div class="form-grid"><label>Amount ($)<input name="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="0.00" required></label><label>Date<input name="date" type="date" min="2000-01-01" max="2099-12-31" required></label></div>
+      <label>Category<select name="category" required></select></label><p class="form-note">Your changes stay private, in this browser.</p><div class="dialog-buttons"><button type="button" class="button secondary" data-close="transaction-dialog">Cancel</button><button type="submit" class="button primary">Save transaction</button></div>
+    </form>
+  </dialog>
+  <dialog id="goal-dialog" aria-labelledby="goal-title"><form id="goal-form"><div class="dialog-top"><div><p class="eyebrow">ONE STEP CLOSER</p><h2 id="goal-title">Add to your goal</h2></div><button type="button" class="icon-button" data-close="goal-dialog" aria-label="Close savings form">×</button></div><input type="hidden" name="id"><label>Amount to set aside ($)<input name="amount" type="number" min="0.01" max="10000000" step="0.01" required placeholder="0.00"></label><p class="form-note">This tracks money you've already set aside. It won't create an expense or change your monthly balance.</p><div class="dialog-buttons"><button type="button" class="button secondary" data-close="goal-dialog">Cancel</button><button type="submit" class="button primary">Add to goal</button></div></form></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-top"><h2 id="confirm-title">Are you sure?</h2><button class="icon-button" data-close="confirm-dialog" aria-label="Close confirmation">×</button></div><p id="confirm-message"></p><div class="dialog-buttons"><button class="button secondary" data-close="confirm-dialog">Cancel</button><button class="button danger" id="confirm-action">Confirm</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./views.js"></script>
+</body>
+</html>
